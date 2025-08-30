@@ -16,6 +16,8 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Support\Facades\Gate;
+use App\Enums\NavigationGroup;
+use UnitEnum;
 
 class PaymentConfirmationResource extends Resource
 {
@@ -26,6 +28,8 @@ class PaymentConfirmationResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $navigationLabel = 'Payment Confirmations';
+
+    protected static string|UnitEnum|null $navigationGroup = NavigationGroup::Payments;
 
     protected static ?int $navigationSort = 2;
 

@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
         // Seed roles and permissions first
         $this->call([
             RoleSeeder::class,
-            AdminUserSeeder::class,
+            // AdminUserSeeder::class,
         ]);
 
         // Create subscription plans
@@ -68,13 +68,13 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // Create admin user
-        // $adminUser = User::create([
-        //     'name' => 'Admin User',
-        //     'email' => 'admin@pos.test',
-        //     'password' => Hash::make('password'),
-        //     'email_verified_at' => now(),
-        // ]);
-        // $adminUser->assignRole('admin');
+        $adminUser = User::create([
+            'name' => 'Admin User',
+            'email' => 'admin@pos.test',
+            'password' => Hash::make('password'),
+            'email_verified_at' => now(),
+        ]);
+        $adminUser->assignRole('admin');
 
         // Create operator user
         $operatorUser = User::factory()->create([
