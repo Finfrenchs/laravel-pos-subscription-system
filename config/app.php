@@ -23,8 +23,8 @@ return [
     |
     */
 
-    'license_jwt_secret' => env('JWT_SECRET_FOR_LICENSE'),
-    'jwt_secret_for_license' => env('JWT_SECRET_FOR_LICENSE'), // Backward compatibility
+    'license_jwt_secret' => env('LICENSE_SECRET_KEY'),
+    'jwt_secret_for_license' => env('LICENSE_SECRET_KEY'), // Backward compatibility
 
     /*
     |--------------------------------------------------------------------------

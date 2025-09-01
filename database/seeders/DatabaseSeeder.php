@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
         // Seed roles and permissions first
         $this->call([
             RoleSeeder::class,
-            AdminUserSeeder::class,
+            // AdminUserSeeder::class,
         ]);
 
         // Create subscription plans

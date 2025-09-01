@@ -49,4 +49,31 @@ class AuthController extends BaseApiController
             return $this->errorResponse('Registration failed: ' . $e->getMessage(), 422);
         }
     }
+
+    public function login(Request $request): JsonResponse
+    {
+        $credentials = $request->only('email', 'password');
+
+        if (!Auth::attempt($credentials)) {
+            return $this->errorResponse('Invalid email or password', 401);
+        }
+
+        $user = Auth::user();
+        $token = $user->createToken('merchant-token')->plainTextToken;
+
+        $merchant = $user->merchant;
+
+        return $this->successResponse([
+            'user' => $user,
+            'merchant' => $merchant,
+            'token' => $token,
+        ], 'Login successful');
+    }
+
+    public function logout(Request $request): JsonResponse
+    {
+        $request->user()->currentAccessToken()->delete();
+
+        return $this->successResponse(null, 'Logged out successfully');
+    }
 }

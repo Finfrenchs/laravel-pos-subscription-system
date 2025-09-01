@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('plans', function (Blueprint $table) {
-            $table->text('description')->nullable()->after('trial_period_days');
+            $table->text('description')->nullable()->after('trial_days');
             $table->json('features')->nullable()->after('description');
         });
     }
