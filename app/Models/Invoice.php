@@ -25,7 +25,7 @@ class Invoice extends Model
     protected $fillable = [
         'merchant_id',
         'subscription_id',
-        'amount_cents',
+        'amount',
         'currency',
         'status',
         'payment_method',
@@ -37,7 +37,7 @@ class Invoice extends Model
     protected function casts(): array
     {
         return [
-            'amount_cents' => 'integer',
+            'amount' => 'decimal:2',
             'due_at' => 'datetime',
             'paid_at' => 'datetime',
         ];
@@ -66,16 +66,6 @@ class Invoice extends Model
     public function latestPaymentConfirmation(): HasOne
     {
         return $this->hasOne(PaymentConfirmation::class)->latest();
-    }
-
-    public function getAmountAttribute(): float
-    {
-        return $this->amount_cents / 100;
-    }
-
-    public function setAmountAttribute(float $value): void
-    {
-        $this->amount_cents = $value * 100;
     }
 
     public function isPending(): bool

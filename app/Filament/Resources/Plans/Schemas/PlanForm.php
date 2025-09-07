@@ -16,9 +16,10 @@ class PlanForm
                     ->required(),
                 TextInput::make('name')
                     ->required(),
-                TextInput::make('price_cents')
+                TextInput::make('price')
                     ->required()
-                    ->numeric(),
+                    ->numeric()
+                    ->prefix('IDR'),
                 TextInput::make('currency')
                     ->required()
                     ->default('IDR'),

@@ -17,7 +17,7 @@ class PaymentConfirmation extends Model
     protected $fillable = [
         'invoice_id',
         'submitted_by',
-        'amount_cents',
+        'amount',
         'bank_name',
         'reference_no',
         'notes',
@@ -31,7 +31,7 @@ class PaymentConfirmation extends Model
     protected function casts(): array
     {
         return [
-            'amount_cents' => 'integer',
+            'amount' => 'decimal:2',
             'reviewed_at' => 'datetime',
         ];
     }
@@ -44,16 +44,6 @@ class PaymentConfirmation extends Model
     public function reviewer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'reviewed_by');
-    }
-
-    public function getAmountAttribute(): float
-    {
-        return $this->amount_cents / 100;
-    }
-
-    public function setAmountAttribute(float $value): void
-    {
-        $this->amount_cents = $value * 100;
     }
 
     public function isSubmitted(): bool

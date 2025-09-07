@@ -29,7 +29,7 @@ class PlanFactory extends Factory
                 'Customer Database',
                 'Email Support',
             ],
-            'price_cents' => $this->faker->numberBetween(10000000, 50000000), // IDR 100,000 - 500,000 in cents
+            'price' => $this->faker->numberBetween(100000, 500000), // IDR 100,000 - 500,000
             'currency' => 'IDR',
             'duration_days' => $this->faker->randomElement([30, 90, 365]),
             'trial_days' => $this->faker->numberBetween(7, 14),

@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('merchant_id')->constrained()->onDelete('cascade');
             $table->foreignId('subscription_id')->nullable()->constrained();
-            $table->bigInteger('amount_cents');
+            $table->decimal('amount', 15, 2);
             $table->char('currency', 3)->default('IDR');
             $table->enum('status', ['pending', 'awaiting_confirmation', 'paid', 'cancelled', 'expired'])->default('pending');
             $table->enum('payment_method', ['manual_bank', 'manual_qris', 'other'])->default('manual_bank');

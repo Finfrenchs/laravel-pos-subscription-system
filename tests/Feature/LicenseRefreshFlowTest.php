@@ -35,7 +35,7 @@ class LicenseRefreshFlowTest extends TestCase
             'name' => 'Monthly Premium',
             'code' => 'MONTHLY',
             'description' => 'Monthly premium subscription',
-            'price_cents' => 50000000, // IDR 500,000
+            'price' => 500000, // IDR 500,000
             'currency' => 'IDR',
             'duration_days' => 30,
             'trial_days' => 7,

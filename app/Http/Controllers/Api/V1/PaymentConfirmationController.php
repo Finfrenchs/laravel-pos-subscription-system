@@ -56,7 +56,7 @@ class PaymentConfirmationController extends BaseApiController
                 $confirmation = PaymentConfirmation::create([
                     'invoice_id' => $invoice->id,
                     'submitted_by' => $user->name,
-                    'amount_cents' => $validated['amount_cents'],
+                    'amount' => $validated['amount'],
                     'bank_name' => $validated['bank_name'] ?? null,
                     'reference_no' => $validated['reference_no'] ?? null,
                     'notes' => $validated['notes'] ?? null,
@@ -73,6 +73,7 @@ class PaymentConfirmationController extends BaseApiController
             return $this->successResponse([
                 'payment_confirmation' => $confirmation,
                 'invoice' => $invoice->fresh(),
+                'devices' => $merchant->devices()->where('is_active', true)->get(),
                 'message' => 'Payment evidence submitted successfully. Please wait for admin verification.',
             ], 'Payment confirmation submitted successfully', 201);
         } catch (\Exception $e) {
@@ -118,6 +119,7 @@ class PaymentConfirmationController extends BaseApiController
 
             return $this->successResponse([
                 'confirmations' => $confirmations->items(),
+                'devices' => $merchant->devices()->where('is_active', true)->get(),
                 'pagination' => [
                     'current_page' => $confirmations->currentPage(),
                     'total_pages' => $confirmations->lastPage(),

@@ -41,7 +41,7 @@ class CheckoutToPaymentApprovalFlowTest extends TestCase
             'name' => 'Monthly Premium',
             'code' => 'MONTHLY',
             'description' => 'Monthly premium subscription',
-            'price_cents' => 50000000, // IDR 500,000
+            'price' => 500000, // IDR 500,000
             'currency' => 'IDR',
             'duration_days' => 30,
             'trial_days' => 7,
@@ -101,7 +101,7 @@ class CheckoutToPaymentApprovalFlowTest extends TestCase
 
         $this->assertInstanceOf(Invoice::class, $invoice);
         $this->assertEquals(Invoice::STATUS_PENDING, $invoice->status);
-        $this->assertEquals($this->plan->price_cents, $invoice->amount_cents);
+        $this->assertEquals($this->plan->price, $invoice->amount);
         $this->assertEquals($this->merchant->id, $invoice->merchant_id);
 
         $this->assertInstanceOf(Subscription::class, $subscription);
@@ -115,7 +115,7 @@ class CheckoutToPaymentApprovalFlowTest extends TestCase
         $response = $this->actingAs($this->merchantUser, 'sanctum')
             ->postJson('/api/v1/payment-confirmations', [
                 'invoice_id' => $invoice->id,
-                'amount_cents' => $invoice->amount_cents,
+                'amount' => $invoice->amount,
                 'bank_name' => 'BCA',
                 'reference_no' => 'TRX123456789',
                 'notes' => 'Payment via mobile banking',
@@ -130,7 +130,7 @@ class CheckoutToPaymentApprovalFlowTest extends TestCase
                 'payment_confirmation' => [
                     'id',
                     'invoice_id',
-                    'amount_cents',
+                    'amount',
                     'bank_name',
                     'reference_no',
                     'notes',
@@ -149,7 +149,7 @@ class CheckoutToPaymentApprovalFlowTest extends TestCase
         $paymentConfirmation = PaymentConfirmation::where('invoice_id', $invoice->id)->first();
         $this->assertNotNull($paymentConfirmation);
         $this->assertEquals(PaymentConfirmation::STATUS_SUBMITTED, $paymentConfirmation->status);
-        $this->assertEquals($invoice->amount_cents, $paymentConfirmation->amount_cents);
+        $this->assertEquals($invoice->amount, $paymentConfirmation->amount);
         $this->assertEquals('BCA', $paymentConfirmation->bank_name);
         $this->assertEquals('TRX123456789', $paymentConfirmation->reference_no);
         $this->assertNotNull($paymentConfirmation->evidence_path);
@@ -172,7 +172,7 @@ class CheckoutToPaymentApprovalFlowTest extends TestCase
         // Create payment record
         $payment = Payment::create([
             'invoice_id' => $invoice->id,
-            'amount_cents' => $invoice->amount_cents,
+            'amount' => $invoice->amount,
             'method' => 'bank_transfer',
             'reference_no' => $paymentConfirmation->reference_no,
             'paid_at' => now(),
@@ -197,7 +197,7 @@ class CheckoutToPaymentApprovalFlowTest extends TestCase
 
         // Assert payment completion
         $this->assertInstanceOf(Payment::class, $payment);
-        $this->assertEquals($invoice->amount_cents, $payment->amount_cents);
+        $this->assertEquals($invoice->amount, $payment->amount);
 
         // Assert invoice marked as paid
         $invoice->refresh();
@@ -249,7 +249,7 @@ class CheckoutToPaymentApprovalFlowTest extends TestCase
         // Test: Cannot checkout with existing unpaid invoice
         Invoice::create([
             'merchant_id' => $this->merchant->id,
-            'amount_cents' => 10000000,
+            'amount' => 10000000,
             'currency' => 'IDR',
             'status' => Invoice::STATUS_PENDING,
             'due_at' => now()->addDays(7),
@@ -265,7 +265,7 @@ class CheckoutToPaymentApprovalFlowTest extends TestCase
         // Setup: Create pending invoice
         $invoice = Invoice::create([
             'merchant_id' => $this->merchant->id,
-            'amount_cents' => $this->plan->price_cents,
+            'amount' => $this->plan->price,
             'currency' => 'IDR',
             'status' => Invoice::STATUS_PENDING,
             'due_at' => now()->addDays(7),
@@ -280,7 +280,7 @@ class CheckoutToPaymentApprovalFlowTest extends TestCase
         $response = $this->actingAs($this->merchantUser, 'sanctum')
             ->postJson('/api/v1/payment-confirmations', [
                 'invoice_id' => $invoice->id,
-                'amount_cents' => $invoice->amount_cents,
+                'amount' => $invoice->amount,
                 'bank_name' => 'BCA',
                 'reference_no' => 'TRX123456789',
                 'evidence_file' => $evidenceFile,
@@ -299,14 +299,14 @@ class CheckoutToPaymentApprovalFlowTest extends TestCase
         PaymentConfirmation::create([
             'invoice_id' => $invoice->id,
             'submitted_by' => $this->merchantUser->name,
-            'amount_cents' => $invoice->amount_cents,
+            'amount' => $invoice->amount,
             'status' => PaymentConfirmation::STATUS_SUBMITTED,
         ]);
 
         $response = $this->actingAs($this->merchantUser, 'sanctum')
             ->postJson('/api/v1/payment-confirmations', [
                 'invoice_id' => $invoice->id,
-                'amount_cents' => $invoice->amount_cents,
+                'amount' => $invoice->amount,
                 'bank_name' => 'BCA',
                 'reference_no' => 'TRX123456789',
                 'evidence_file' => UploadedFile::fake()->image('payment_proof.jpg'),
@@ -324,7 +324,7 @@ class CheckoutToPaymentApprovalFlowTest extends TestCase
         // Setup: Create invoice and payment confirmation
         $invoice = Invoice::create([
             'merchant_id' => $this->merchant->id,
-            'amount_cents' => $this->plan->price_cents,
+            'amount' => $this->plan->price,
             'currency' => 'IDR',
             'status' => Invoice::STATUS_AWAITING_CONFIRMATION,
             'due_at' => now()->addDays(7),
@@ -333,7 +333,7 @@ class CheckoutToPaymentApprovalFlowTest extends TestCase
         $paymentConfirmation = PaymentConfirmation::create([
             'invoice_id' => $invoice->id,
             'submitted_by' => $this->merchantUser->name,
-            'amount_cents' => $invoice->amount_cents,
+            'amount' => $invoice->amount,
             'bank_name' => 'BCA',
             'reference_no' => 'TRX123456789',
             'status' => PaymentConfirmation::STATUS_SUBMITTED,
@@ -350,7 +350,7 @@ class CheckoutToPaymentApprovalFlowTest extends TestCase
         // Create payment record
         $payment = Payment::create([
             'invoice_id' => $invoice->id,
-            'amount_cents' => $invoice->amount_cents,
+            'amount' => $invoice->amount,
             'method' => 'bank_transfer',
             'reference_no' => $paymentConfirmation->reference_no,
             'paid_at' => now(),
@@ -367,7 +367,7 @@ class CheckoutToPaymentApprovalFlowTest extends TestCase
         $this->assertEquals($this->adminUser->id, $paymentConfirmation->reviewed_by);
         $this->assertNotNull($paymentConfirmation->reviewed_at);
 
-        $this->assertEquals($invoice->amount_cents, $payment->amount_cents);
+        $this->assertEquals($invoice->amount, $payment->amount);
 
         $this->assertEquals(Invoice::STATUS_PAID, $invoice->status);
         $this->assertNotNull($invoice->paid_at);

@@ -19,8 +19,8 @@ class PlansTable
                     ->searchable(),
                 TextColumn::make('name')
                     ->searchable(),
-                TextColumn::make('price_cents')
-                    ->numeric()
+                TextColumn::make('price')
+                    ->money('IDR')
                     ->sortable(),
                 TextColumn::make('currency')
                     ->searchable(),

@@ -21,6 +21,8 @@ A comprehensive Laravel 12-based backend system for managing Point of Sale (POS)
 -   **Audit Logging**: Complete audit trail for all system activities
 -   **RESTful API**: Comprehensive API for frontend integration
 -   **Admin Panel**: Filament v4-based admin interface with role-based permissions
+-   **Smart Payment Processing**: One-click invoice approval with automatic subscription activation
+-   **Visual Evidence Review**: Integrated image/document viewer for payment confirmations
 -   **Real-time Validation**: License verification and device authentication
 -   **Comprehensive Testing**: 100% test coverage with PHPUnit feature and unit tests
 
@@ -215,8 +217,28 @@ npm run dev
 -   **Licenses**: License token management and expiration monitoring
 -   **System**: Audit logs and comprehensive system monitoring
 
+### Smart Payment Processing
+
+-   **One-Click Invoice Approval**: Mark invoices as paid with automatic subscription activation
+-   **Automated Workflows**: Payment approval automatically triggers subscription activation and payment confirmation approval
+-   **Visual Evidence Review**: Integrated image/PDF viewer for payment evidence files
+-   **Comprehensive Status Management**: Easy status changes with detailed admin notes and audit trails
+
 ### Key Administrative Actions
 
+-   **Payment Confirmations**:
+-   View payment evidence (images/PDFs) directly in admin panel
+-   Approve confirmations with automatic invoice payment and subscription activation
+-   Reject with detailed admin notes and reason tracking
+-   Filter and search by status, invoice ID, or merchant
+
+-   **Invoice Management**:
+-   Mark as paid with automatic subscription activation
+-   Cancel invoices with reason tracking
+-   View related payment confirmations and evidence
+-   Complete payment history and audit trails
+
+-   **Advanced Features**:
 -   Approve/reject payment confirmations with admin notes
 -   Mark invoices as paid/failed with audit trails
 -   Revoke/reissue license tokens for security or troubleshooting
@@ -341,7 +363,7 @@ $schedule->command('subscriptions:mark-expired')
     ->withoutOverlapping()
     ->runInBackground();
 
-// Daily at 2:30 AM - Mark overdue invoices as expired  
+// Daily at 2:30 AM - Mark overdue invoices as expired
 $schedule->command('invoices:mark-overdue')
     ->dailyAt('02:30')
     ->withoutOverlapping()
@@ -364,11 +386,11 @@ Add to your server's crontab for automated execution:
 
 ### Scheduled Tasks Features
 
-- **Subscription Expiry**: Automatically marks expired subscriptions and revokes license tokens
-- **Invoice Management**: Marks overdue invoices as expired and handles related subscriptions
-- **Proactive Notifications**: Sends alerts for subscriptions/invoices expiring in 3 days and 1 day
-- **Comprehensive Logging**: All automated tasks log detailed information for audit trails
-- **Safe Execution**: Commands use `withoutOverlapping()` to prevent conflicts
+-   **Subscription Expiry**: Automatically marks expired subscriptions and revokes license tokens
+-   **Invoice Management**: Marks overdue invoices as expired and handles related subscriptions
+-   **Proactive Notifications**: Sends alerts for subscriptions/invoices expiring in 3 days and 1 day
+-   **Comprehensive Logging**: All automated tasks log detailed information for audit trails
+-   **Safe Execution**: Commands use `withoutOverlapping()` to prevent conflicts
 
 ## 🔧 Configuration
 
@@ -415,9 +437,9 @@ The system comes with pre-configured subscription plans:
 
 The system includes automated maintenance through Laravel's scheduler:
 
-- **2:00 AM**: Mark expired subscriptions and revoke associated license tokens
-- **2:30 AM**: Mark overdue invoices as expired and handle pending subscriptions  
-- **9:00 AM**: Send expiration notifications for subscriptions/invoices due in 3/1 days
+-   **2:00 AM**: Mark expired subscriptions and revoke associated license tokens
+-   **2:30 AM**: Mark overdue invoices as expired and handle pending subscriptions
+-   **9:00 AM**: Send expiration notifications for subscriptions/invoices due in 3/1 days
 
 ### System Health Monitoring
 

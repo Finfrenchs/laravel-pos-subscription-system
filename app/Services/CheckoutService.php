@@ -104,7 +104,7 @@ class CheckoutService
 
         return Invoice::create([
             'merchant_id' => $merchant->id,
-            'amount_cents' => $plan->price_cents,
+            'amount' => $plan->price,
             'currency' => $plan->currency,
             'due_at' => $dueAt,
             'status' => Invoice::STATUS_PENDING,
@@ -136,11 +136,14 @@ class CheckoutService
                 'current_invoice_id' => $invoice->id,
             ]);
 
+            // Link invoice to subscription
+            $invoice->update(['subscription_id' => $existingSubscription->id]);
+
             return $existingSubscription;
         }
 
         // Create new subscription
-        return Subscription::create([
+        $subscription = Subscription::create([
             'merchant_id' => $merchant->id,
             'plan_id' => $plan->id,
             'start_at' => null, // Will be set when payment is confirmed
@@ -149,6 +152,11 @@ class CheckoutService
             'current_invoice_id' => $invoice->id,
             'is_trial' => false,
         ]);
+
+        // Link invoice to subscription
+        $invoice->update(['subscription_id' => $subscription->id]);
+
+        return $subscription;
     }
 
     /**
@@ -157,7 +165,7 @@ class CheckoutService
     public function getPaymentInstructions(Invoice $invoice): array
     {
         return [
-            'amount' => $invoice->getAmountAttribute(),
+            'amount' => $invoice->amount,
             'currency' => $invoice->currency,
             'due_date' => $invoice->due_at->format('Y-m-d H:i:s'),
             'invoice_id' => $invoice->id,
@@ -195,10 +203,11 @@ class CheckoutService
         return [
             'pending_payments' => $pendingInvoices->count(),
             'awaiting_confirmation' => $awaitingConfirmation->count(),
+            'devices' => $merchant->devices()->where('is_active', true)->get(),
             'pending_invoices' => $pendingInvoices->map(function ($invoice) {
                 return [
                     'id' => $invoice->id,
-                    'amount' => $invoice->getAmountAttribute(),
+                    'amount' => $invoice->amount,
                     'currency' => $invoice->currency,
                     'due_at' => $invoice->due_at,
                     'description' => $invoice->description,
@@ -212,7 +221,7 @@ class CheckoutService
             'awaiting_invoices' => $awaitingConfirmation->map(function ($invoice) {
                 return [
                     'id' => $invoice->id,
-                    'amount' => $invoice->getAmountAttribute(),
+                    'amount' => $invoice->amount,
                     'currency' => $invoice->currency,
                     'due_at' => $invoice->due_at,
                     'description' => $invoice->description,

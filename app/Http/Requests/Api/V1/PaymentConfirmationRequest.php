@@ -17,7 +17,7 @@ class PaymentConfirmationRequest extends FormRequest
     {
         return [
             'invoice_id' => ['required', 'integer', 'exists:invoices,id'],
-            'amount_cents' => ['required', 'integer', 'min:1'],
+            'amount' => ['required', 'numeric', 'min:0.01'],
             'bank_name' => ['nullable', 'string', 'max:255'],
             'reference_no' => ['nullable', 'string', 'max:255'],
             'notes' => ['nullable', 'string', 'max:1000'],
@@ -31,9 +31,9 @@ class PaymentConfirmationRequest extends FormRequest
             'invoice_id.required' => 'Invoice ID is required',
             'invoice_id.integer' => 'Invoice ID must be a valid number',
             'invoice_id.exists' => 'Invoice not found',
-            'amount_cents.required' => 'Payment amount is required',
-            'amount_cents.integer' => 'Payment amount must be a valid number',
-            'amount_cents.min' => 'Payment amount must be greater than zero',
+            'amount.required' => 'Payment amount is required',
+            'amount.numeric' => 'Payment amount must be a valid number',
+            'amount.min' => 'Payment amount must be greater than zero',
             'bank_name.string' => 'Bank name must be a string',
             'bank_name.max' => 'Bank name cannot exceed 255 characters',
             'reference_no.string' => 'Reference number must be a string',

@@ -11,15 +11,16 @@ class PlanController extends BaseApiController
     {
         try {
             $plans = Plan::active()
-                ->orderBy('price_cents')
+                ->orderBy('price')
                 ->get()
                 ->map(function ($plan) {
                     return [
                         'id' => $plan->id,
                         'code' => $plan->code,
                         'name' => $plan->name,
+                        'description' => $plan->description,
+                        'features' => $plan->features,
                         'price' => $plan->price,
-                        'price_cents' => $plan->price_cents,
                         'currency' => $plan->currency,
                         'duration_days' => $plan->duration_days,
                         'trial_days' => $plan->trial_days,

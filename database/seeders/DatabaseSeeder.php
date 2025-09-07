@@ -35,7 +35,7 @@ class DatabaseSeeder extends Seeder
                 '1 Device License',
                 'Cloud Backup'
             ],
-            'price_cents' => 19900000, // IDR 199,000 in cents
+            'price' => 199000, // IDR 199,000
             'currency' => 'IDR',
             'duration_days' => 30,
             'trial_days' => 7,
@@ -60,7 +60,7 @@ class DatabaseSeeder extends Seeder
                 'Sales Forecasting',
                 'Staff Management'
             ],
-            'price_cents' => 199000000, // IDR 1,990,000 in cents
+            'price' => 1990000, // IDR 1,990,000
             'currency' => 'IDR',
             'duration_days' => 365,
             'trial_days' => 14,

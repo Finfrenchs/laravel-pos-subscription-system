@@ -12,7 +12,7 @@ class Payment extends Model
 
     protected $fillable = [
         'invoice_id',
-        'amount_cents',
+        'amount',
         'paid_at',
         'method',
         'reference_no',
@@ -22,7 +22,7 @@ class Payment extends Model
     protected function casts(): array
     {
         return [
-            'amount_cents' => 'integer',
+            'amount' => 'decimal:2',
             'paid_at' => 'datetime',
         ];
     }
@@ -30,16 +30,6 @@ class Payment extends Model
     public function invoice(): BelongsTo
     {
         return $this->belongsTo(Invoice::class);
-    }
-
-    public function getAmountAttribute(): float
-    {
-        return $this->amount_cents / 100;
-    }
-
-    public function setAmountAttribute(float $value): void
-    {
-        $this->amount_cents = $value * 100;
     }
 
     public function scopeForDate($query, $date)

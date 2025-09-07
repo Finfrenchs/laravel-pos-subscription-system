@@ -5,6 +5,7 @@ namespace App\Filament\Resources\PaymentConfirmations;
 use App\Filament\Resources\PaymentConfirmations\Pages\CreatePaymentConfirmation;
 use App\Filament\Resources\PaymentConfirmations\Pages\EditPaymentConfirmation;
 use App\Filament\Resources\PaymentConfirmations\Pages\ListPaymentConfirmations;
+use App\Filament\Resources\PaymentConfirmations\Pages\ViewPaymentConfirmation;
 use App\Filament\Resources\PaymentConfirmations\Schemas\PaymentConfirmationForm;
 use App\Filament\Resources\PaymentConfirmations\Tables\PaymentConfirmationsTable;
 use App\Models\PaymentConfirmation;
@@ -55,6 +56,7 @@ class PaymentConfirmationResource extends Resource
         return [
             'index' => ListPaymentConfirmations::route('/'),
             'create' => CreatePaymentConfirmation::route('/create'),
+            'view' => ViewPaymentConfirmation::route('/{record}'),
             'edit' => EditPaymentConfirmation::route('/{record}/edit'),
         ];
     }

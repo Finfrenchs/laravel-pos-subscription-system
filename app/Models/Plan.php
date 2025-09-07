@@ -15,7 +15,7 @@ class Plan extends Model
         'name',
         'description',
         'features',
-        'price_cents',
+        'price',
         'currency',
         'duration_days',
         'trial_days',
@@ -25,7 +25,7 @@ class Plan extends Model
     protected function casts(): array
     {
         return [
-            'price_cents' => 'integer',
+            'price' => 'decimal:2',
             'duration_days' => 'integer',
             'trial_days' => 'integer',
             'is_active' => 'boolean',
@@ -36,16 +36,6 @@ class Plan extends Model
     public function subscriptions(): HasMany
     {
         return $this->hasMany(Subscription::class);
-    }
-
-    public function getPriceAttribute(): float
-    {
-        return $this->price_cents / 100;
-    }
-
-    public function setPriceAttribute(float $value): void
-    {
-        $this->price_cents = $value * 100;
     }
 
     public function hasTrialPeriod(): bool

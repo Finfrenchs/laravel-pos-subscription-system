@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('invoice_id')->constrained()->onDelete('cascade');
             $table->string('submitted_by')->nullable();
-            $table->bigInteger('amount_cents');
+            $table->decimal('amount', 15, 2);
             $table->string('bank_name')->nullable();
             $table->string('reference_no')->nullable();
             $table->string('evidence_path')->nullable();

@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('code')->unique();
             $table->string('name');
-            $table->bigInteger('price_cents');
+            $table->decimal('price', 15, 2);
             $table->char('currency', 3)->default('IDR');
             $table->unsignedInteger('duration_days');
             $table->unsignedInteger('trial_days')->nullable();

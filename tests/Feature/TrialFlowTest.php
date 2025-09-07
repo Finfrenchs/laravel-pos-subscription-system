@@ -34,7 +34,7 @@ class TrialFlowTest extends TestCase
             'name' => 'Test Plan',
             'code' => 'TEST',
             'description' => 'Test plan for feature testing',
-            'price_cents' => 10000000, // IDR 100,000
+            'price' => 100000, // IDR 100,000
             'currency' => 'IDR',
             'duration_days' => 30,
             'trial_days' => 7,
