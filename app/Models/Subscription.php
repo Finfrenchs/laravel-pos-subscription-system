@@ -105,4 +105,9 @@ class Subscription extends Model
     {
         return $query->where('status', self::STATUS_EXPIRED);
     }
+
+    public function licenseTokens(): HasMany
+    {
+        return $this->hasMany(LicenseToken::class);
+    }
 }

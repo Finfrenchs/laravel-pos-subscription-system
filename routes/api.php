@@ -41,6 +41,7 @@ Route::prefix('v1')->group(function () {
         Route::post('/license/issue', [LicenseController::class, 'issue']);
         Route::post('/license/refresh', [LicenseController::class, 'refresh']);
         Route::post('/license/validate', [LicenseController::class, 'validate']);
+        Route::get('/license/get-info', [LicenseController::class, 'getLicense']);
 
         // 🎁 Trial
         // Route::middleware('throttle:2,60')->group(function () {

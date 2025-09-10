@@ -200,9 +200,30 @@ class CheckoutService
             ->with('subscription.plan')
             ->get();
 
+        $paidInvoices = $merchant->invoices()
+            ->where('status', Invoice::STATUS_PAID)
+            ->with('subscription.plan')
+            ->latest('updated_at')
+            ->get();
+
         return [
             'pending_payments' => $pendingInvoices->count(),
             'awaiting_confirmation' => $awaitingConfirmation->count(),
+            'paid_invoices' => $paidInvoices->map(function ($invoice) {
+                return [
+                    'id' => $invoice->id,
+                    'amount' => $invoice->amount,
+                    'currency' => $invoice->currency,
+                    'paid_at' => $invoice->updated_at,
+                    'description' => $invoice->description,
+                    'status' => $invoice->status,
+                    'plan' => $invoice->subscription?->plan ? [
+                        'id' => $invoice->subscription->plan->id,
+                        'name' => $invoice->subscription->plan->name,
+                        'code' => $invoice->subscription->plan->code,
+                    ] : null,
+                ];
+            }),
             'devices' => $merchant->devices()->where('is_active', true)->get(),
             'pending_invoices' => $pendingInvoices->map(function ($invoice) {
                 return [
@@ -211,6 +232,7 @@ class CheckoutService
                     'currency' => $invoice->currency,
                     'due_at' => $invoice->due_at,
                     'description' => $invoice->description,
+                    'status' => $invoice->status,
                     'plan' => $invoice->subscription?->plan ? [
                         'id' => $invoice->subscription->plan->id,
                         'name' => $invoice->subscription->plan->name,
@@ -226,6 +248,7 @@ class CheckoutService
                     'due_at' => $invoice->due_at,
                     'description' => $invoice->description,
                     'submitted_at' => $invoice->updated_at,
+                    'status' => $invoice->status,
                     'plan' => $invoice->subscription?->plan ? [
                         'id' => $invoice->subscription->plan->id,
                         'name' => $invoice->subscription->plan->name,

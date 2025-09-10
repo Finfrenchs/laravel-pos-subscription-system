@@ -21,6 +21,7 @@ class Merchant extends Model
         'email',
         'phone',
         'whatsapp',
+        'address',
         'status',
         'trial_used',
     ];

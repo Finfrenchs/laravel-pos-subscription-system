@@ -117,4 +117,56 @@ class LicenseController extends BaseApiController
             return $this->errorResponse('License validation failed: ' . $e->getMessage(), 401);
         }
     }
+
+    public function getLicense(Request $request): JsonResponse
+    {
+        try {
+            $user = $request->user();
+            $merchant = $user->merchant;
+
+            if (!$merchant || !$merchant->isActive()) {
+                return $this->errorResponse('Merchant account is not active', 403);
+            }
+
+            // Ambil device aktif terkait merchant (misal ambil yang terakhir dipakai)
+            $device = $merchant->devices()
+                ->where('is_active', true)
+                ->latest()
+                ->first();
+
+            if (!$device) {
+                return $this->errorResponse('No active device found', 404);
+            }
+
+            // Ambil subscription aktif
+            $subscription = $merchant->subscriptions()
+                ->whereIn('status', [Subscription::STATUS_ACTIVE, Subscription::STATUS_PENDING])
+                ->latest()
+                ->first();
+
+            if (!$subscription) {
+                return $this->errorResponse('No active subscription found', 403);
+            }
+
+            // Ambil license token terakhir dari service
+            $licenseToken = $this->licenseService->getExistingLicense($merchant, $device, $subscription);
+
+            if (!$licenseToken) {
+                return $this->errorResponse('No active license found', 404);
+            }
+
+            return $this->successResponse([
+                'license_token' => $licenseToken->getAttribute('plain_token'),
+                'expires_at' => $licenseToken->expires_at,
+                'device' => $device,
+                'subscription_status' => $subscription->status,
+                'plan_code' => $subscription->isTrial() ? 'TRIAL' : $subscription->plan->code,
+                'is_trial' => $subscription->isTrial(),
+            ], 'License fetched successfully');
+        } catch (\Exception $e) {
+            return $this->errorResponse('Get license failed: ' . $e->getMessage(), 422);
+        }
+    }
+
+
 }
