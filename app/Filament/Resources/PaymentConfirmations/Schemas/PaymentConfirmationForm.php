@@ -21,7 +21,7 @@ class PaymentConfirmationForm
                     ->required(),
                 TextInput::make('submitted_by')
                     ->default(null),
-                TextInput::make('amount_cents')
+                TextInput::make('amount')
                     ->required()
                     ->numeric(),
                 TextInput::make('bank_name')

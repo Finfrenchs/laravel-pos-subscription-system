@@ -20,7 +20,7 @@ class InvoiceForm
                 Select::make('subscription_id')
                     ->relationship('subscription', 'id')
                     ->default(null),
-                TextInput::make('amount_cents')
+                TextInput::make('amount')
                     ->required()
                     ->numeric(),
                 TextInput::make('currency')

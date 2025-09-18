@@ -16,7 +16,7 @@ class PaymentsTable
             ->columns([
                 TextColumn::make('invoice.id')
                     ->searchable(),
-                TextColumn::make('amount_cents')
+                TextColumn::make('amount')
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('paid_at')

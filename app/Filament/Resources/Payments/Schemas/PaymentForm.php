@@ -16,7 +16,7 @@ class PaymentForm
                 Select::make('invoice_id')
                     ->relationship('invoice', 'id')
                     ->required(),
-                TextInput::make('amount_cents')
+                TextInput::make('amount')
                     ->required()
                     ->numeric(),
                 DateTimePicker::make('paid_at')

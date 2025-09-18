@@ -100,7 +100,7 @@ class ExpirationNotificationsCommand extends Command
 
         foreach ($dueInvoices as $invoice) {
             $planInfo = $invoice->subscription ? $invoice->subscription->plan->name : 'N/A';
-            $this->info("Invoice due in {$days} days: {$invoice->merchant->name} - {$planInfo} - " . number_format($invoice->amount_cents / 100, 0) . " IDR");
+            $this->info("Invoice due in {$days} days: {$invoice->merchant->name} - {$planInfo} - " . number_format($invoice->amount / 100, 0) . " IDR");
 
             Log::warning("Invoice due in {$days} days", [
                 'days_until_due' => $days,
@@ -108,8 +108,8 @@ class ExpirationNotificationsCommand extends Command
                 'merchant_id' => $invoice->merchant_id,
                 'merchant_name' => $invoice->merchant->name,
                 'merchant_email' => $invoice->merchant->email,
-                'amount_cents' => $invoice->amount_cents,
-                'amount_formatted' => number_format($invoice->amount_cents / 100, 0) . ' IDR',
+                'amount' => $invoice->amount,
+                'amount_formatted' => number_format($invoice->amount / 100, 0) . ' IDR',
                 'currency' => $invoice->currency,
                 'due_at' => $invoice->due_at,
                 'status' => $invoice->status,

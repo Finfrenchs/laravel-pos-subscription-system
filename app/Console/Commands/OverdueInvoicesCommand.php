@@ -76,7 +76,7 @@ class OverdueInvoicesCommand extends Command
             Log::info('Invoice marked as overdue/expired', [
                 'invoice_id' => $invoice->id,
                 'merchant_id' => $invoice->merchant_id,
-                'amount_cents' => $invoice->amount_cents,
+                'amount' => $invoice->amount,
                 'due_at' => $invoice->due_at,
                 'subscription_id' => $invoice->subscription_id,
             ]);

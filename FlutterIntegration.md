@@ -76,7 +76,7 @@ Future<void> submitPaymentProof(File evidenceFile) async {
   request.headers['Authorization'] = 'Bearer $authToken';
   request.fields.addAll({
     'invoice_id': invoiceId.toString(),
-    'amount_cents': amountCents.toString(),
+    'amount': amountCents.toString(),
     'bank_name': bankName,
     'reference_no': referenceNumber,
   });
